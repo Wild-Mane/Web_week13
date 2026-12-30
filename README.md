@@ -1,8 +1,18 @@
 # TaskMate AI | Pemrograman Web Pekan 14
 
-Aplikasi pengelolaan tugas kuliah dari proyek Pekan 13. Frontend React dan backend NestJS disiapkan sebagai dua proyek Vercel. PostgreSQL di Neon menyimpan data pengguna serta tugas. Hanya backend yang berkomunikasi dengan Groq.
+Aplikasi pengelolaan tugas kuliah dari proyek Pekan 13. Frontend React dan backend NestJS berjalan di dua proyek Vercel. PostgreSQL di Neon menyimpan data pengguna serta tugas. Hanya backend yang berkomunikasi dengan Groq.
 
-## Masuk dan lanjutkan deployment
+## Alamat produksi
+
+- [TaskMate AI](https://taskmate-7d27dfc9.vercel.app)
+- [Pendaftaran](https://taskmate-7d27dfc9.vercel.app/register)
+- [Status API](https://taskmate-7d27dfc9-api.vercel.app/health)
+
+Masuk dengan akun yang sudah dibuat di website atau daftar terlebih dahulu. Untuk menguji AI, buka menu AI Assistant dan masukkan pengumuman tugas tanpa data pribadi. Periksa kembali hasilnya sebelum memilih Simpan Tugas.
+
+Pada 30 Desember 2026, pengujian produksi melalui Chrome berhasil melakukan registrasi, login, ekstraksi tugas dengan Groq, penyimpanan, dan pemuatan ulang dashboard. Migrasi 20261213081635_init terverifikasi selesai pada PostgreSQL Neon. Sebanyak 43 tes backend juga lulus di lingkungan lokal.
+
+## Masuk dan jalankan ulang deployment
 
 Buka PowerShell di folder ini. Di laptop yang digunakan untuk pengujian, Node.js 24, Python, Chrome, Playwright, PyMuPDF dan dependensi aplikasi sudah tersedia. Jalankan perintah berikut bila diminta masuk ulang.
 
@@ -14,7 +24,7 @@ Untuk menerbitkan proyek dari komputer ini dengan akun yang sudah masuk, gunakan
 
     python scripts/deploy.py --publish
 
-Skrip menyiapkan proyek Neon terpisah di Singapura, menjalankan migrasi melalui koneksi langsung, lalu mengatur koneksi pool, alamat frontend, kunci sesi baru dan kunci Groq dari backend/.env untuk backend Vercel. Frontend hanya menerima VITE_API_URL. Nilai sensitif dikirim melalui masukan standar CLI. Tidak perlu memindahkan data PostgreSQL lokal. Jangan menghapus .local dan .vercel saat melanjutkan deployment karena folder ini menyimpan identitas proyek lokal.
+Skrip menggunakan kembali proyek yang tercatat di .local/projects.json pada laptop asal. Pada salinan baru tanpa data tersebut, skrip membuat proyek lain di Neon dan Vercel. Skrip menyiapkan PostgreSQL di Singapura, menjalankan migrasi melalui koneksi langsung, lalu mengatur koneksi pool, alamat frontend, kunci sesi baru dan kunci Groq dari backend/.env untuk backend Vercel. Frontend hanya menerima VITE_API_URL. Nilai sensitif dikirim melalui masukan standar CLI. Tidak perlu memindahkan data PostgreSQL lokal. Jangan menghapus .local dan .vercel saat melanjutkan deployment karena folder ini menyimpan identitas proyek lokal.
 
 Untuk mengulang pengujian dan membuat laporan setelah deployment yang berhasil, gunakan perintah ini.
 

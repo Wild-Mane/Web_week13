@@ -81,14 +81,14 @@ class HealthController {
   ],
 })
 class AppModule {}
-export async function createApp() {
+export async function createApp(factory = NestFactory) {
   if (
     !process.env.JWT_SECRET ||
     process.env.JWT_SECRET.length < 32 ||
     process.env.JWT_SECRET.startsWith("replace_with")
   )
     throw Error("Atur JWT_SECRET acak minimal 32 karakter.");
-  const app = await NestFactory.create(AppModule, { logger: false });
+  const app = await factory.create(AppModule, { logger: false });
   const production = process.env.NODE_ENV === "production";
   const origin = process.env.FRONTEND_URL || (production ? "" : "http://localhost:5173");
   if (!origin || new URL(origin).origin !== origin ||

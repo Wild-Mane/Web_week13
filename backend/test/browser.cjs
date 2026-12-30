@@ -1,6 +1,6 @@
 // Jalankan dari backend dengan kedua server lokal aktif dan GROQ_API_KEY kosong.
 const { chromium } = require("../../frontend/node_modules/playwright-core");
-const { createApp } = require("../dist/app"),
+const { createApp } = require("../dist/bootstrap"),
   { Db } = require("../dist/db");
 const assert = require("node:assert/strict");
 const { randomUUID } = require("crypto");

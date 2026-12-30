@@ -17,7 +17,7 @@ if not prod:
  sslctx.load_cert_chain(t/'test.crt',t/'test.key')
  server.socket=sslctx.wrap_socket(server.socket,server_side=True)
  threading.Thread(target=server.serve_forever,daemon=True).start()
- cmd="""const {createApp}=require('./dist/app'),fs=require('fs');
+ cmd="""const {createApp}=require('./dist/bootstrap'),fs=require('fs');
  (async()=>{const app=await createApp();await app.init();
  const opt={key:fs.readFileSync(process.env.TM+'/test.key'),cert:fs.readFileSync(process.env.TM+'/test.crt')};
  require('https').createServer(opt,app.getHttpAdapter().getInstance()).listen(4314,'127.0.0.1')})();"""

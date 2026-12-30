@@ -67,10 +67,10 @@ def picture(y,name,width,label):
 page('Deployment TaskMate AI')
 txt(297.5,57,'LAPORAN TUGAS PEMROGRAMAN WEB',15,'B',align='center')
 txt(297.5,82,'Pekan 14 · Deployment Aplikasi Web Full-Stack',14,'B',align='center')
-for i,(key,v) in enumerate([('Nama','Muhammad Rasul'),('NIM','103022400063'),('Kelas','SE-48-02'),('Frontend' if live else 'Frontend lokal',front),('Backend' if live else 'Backend lokal',back+'/health')]):
- y=120+i*18
+for i,(key,v) in enumerate([('Nama','Muhammad Rasul'),('NIM','103022400063'),('Kelas','SE-48-02'),('Frontend' if live else 'Frontend lokal',front),('Backend' if live else 'Backend lokal',back+'/health'),('Repositori GitHub','https://github.com/Wild-Mane/Web_week13/tree/week-14')]):
+ y=113+i*17
  txt(56,y,key,11.8)
- if live and i>2:ref(162,y,v,v,11.3)
+ if (live and i>2) or i==5:ref(162,y,v,v,11.3)
  else:txt(162,y,v,11.8)
 section(230,'1. TaskMate AI')
 body(255,'TaskMate AI membantu mahasiswa mengubah pengumuman kuliah menjadi draf tugas. Pengguna dapat memeriksa judul, mata kuliah, tenggat, dan prioritas sebelum menyimpan draf. Aplikasi ini melanjutkan proyek Pekan 13 yang menggunakan React, NestJS, Prisma, PostgreSQL, dan Groq.',limit=313)

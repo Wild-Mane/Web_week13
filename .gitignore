@@ -10,3 +10,8 @@ coverage/
 /docs/
 /[Rr]eferensi/
 TaskMate-AI.zip
+
+.vercel/
+
+__pycache__/
+*.pyc

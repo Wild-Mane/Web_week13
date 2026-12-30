@@ -34,10 +34,12 @@ class Register extends Login {
 class Rename {
   @IsString() @Length(1, 80) name!: string;
 }
+const production = process.env.NODE_ENV === "production";
 const options = {
   httpOnly: true,
-  sameSite: "strict" as const,
-  secure: process.env.NODE_ENV === "production",
+  sameSite: production ? ("none" as const) : ("strict" as const),
+  secure: production,
+  partitioned: production,
   path: "/",
 };
 @Controller("auth")

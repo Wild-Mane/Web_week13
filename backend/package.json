@@ -13,7 +13,8 @@
     "prestart:dev": "npm run db:migrate",
     "start": "node dist/main.js",
     "start:dev": "ts-node src/main.ts",
-    "test": "npm run build && node --test test/*.test.cjs"
+    "test": "npm run build && node --test test/*.test.cjs",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.12",

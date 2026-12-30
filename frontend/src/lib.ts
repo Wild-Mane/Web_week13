@@ -1,7 +1,13 @@
 import axios from "axios";
 import { toast } from "sonner";
+const baseURL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:3000" : "");
+if (!baseURL || new URL(baseURL).origin !== baseURL ||
+    (import.meta.env.PROD && !baseURL.startsWith("https://"))) {
+  throw new Error("VITE_API_URL harus berupa origin API HTTPS.");
+}
+
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000",
+  baseURL,
   withCredentials: true,
   headers: { "X-TaskMate": "1" },
   timeout: 25000,

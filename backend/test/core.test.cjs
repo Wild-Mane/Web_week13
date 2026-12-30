@@ -1,7 +1,7 @@
 const { test } = require("node:test"),
   assert = require("node:assert/strict"),
   request = require("supertest");
-const { createApp } = require("../dist/main"),
+const { createApp } = require("../dist/app"),
   { AiService } = require("../dist/ai/ai.service"),
   { Db } = require("../dist/db");
 const { randomUUID } = require("crypto"),
